@@ -18,10 +18,8 @@ export default function useTransactions(enabled = true) {
     if (!enabled) return;
 
     setLoading(true);
-    setLoading(true);
     setError("");
     try {
-      
       const params = new URLSearchParams();
       if (filters.search) params.append("search", filters.search);
       if (filters.type !== "all") params.append("type", filters.type);
@@ -45,20 +43,18 @@ export default function useTransactions(enabled = true) {
   }, [fetchTransactions]);
 
   const addTransaction = async (data) => {
-    const res = await api.post("/transactions", data);
-    setTransactions((prev) => [res.data.data, ...prev]);
+    await api.post("/transactions", data);
+    await fetchTransactions();
   };
 
   const editTransaction = async (id, data) => {
-    const res = await api.put(`/transactions/${id}`, data);
-    setTransactions((prev) =>
-      prev.map((t) => (t._id === id ? res.data.data : t))
-    );
+    await api.put(`/transactions/${id}`, data);
+    await fetchTransactions();
   };
 
   const removeTransaction = async (id) => {
     await api.delete(`/transactions/${id}`);
-    setTransactions((prev) => prev.filter((t) => t._id !== id));
+    await fetchTransactions();
   };
 
   return {

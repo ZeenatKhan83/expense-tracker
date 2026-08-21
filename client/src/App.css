@@ -1465,63 +1465,91 @@ body::after {
   justify-content: center;
   padding: 20px;
   overflow: hidden;
-  background: linear-gradient(145deg, #e0e7ff 0%, #eef2ff 40%, #ecfeff 100%);
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(ellipse 90% 70% at 10% -10%, rgba(99, 102, 241, 0.18), transparent),
+    radial-gradient(ellipse 80% 60% at 90% 0%, rgba(34, 211, 238, 0.12), transparent),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(236, 72, 153, 0.08), transparent);
 }
 
+.auth-screen::before,
+.auth-screen::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.auth-screen::before {
+  width: 420px;
+  height: 420px;
+  background: #a5b4fc;
+  top: -120px;
+  left: -100px;
+}
+
+.auth-screen::after {
+  width: 380px;
+  height: 380px;
+  background: #67e8f9;
+  bottom: -100px;
+  right: -80px;
+}
+
+/* Subtle grid */
 .auth-bg-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
-  background-size: 42px 42px;
-  animation: gridDrift 26s linear infinite;
+    linear-gradient(rgba(78, 79, 173, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78, 79, 173, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
   pointer-events: none;
+  z-index: 0;
 }
 
-@keyframes gridDrift {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 42px 42px, 42px 42px; }
-}
-
+/* Gold coins */
 .coin {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fde68a, var(--accent-gold) 65%, #d97706);
-  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+  background: radial-gradient(circle at 30% 30%, #fef3c7, #f59e0b 55%, #d97706);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
   pointer-events: none;
-  animation: coinFloat 6s ease-in-out infinite;
+  animation: coinFloat 7s ease-in-out infinite;
+  z-index: 0;
+  opacity: 0.9;
 }
 
-.coin-1 { width: 46px; height: 46px; top: 12%; left: 8%; animation-delay: 0s; }
-.coin-2 { width: 28px; height: 28px; top: 20%; left: 86%; animation-delay: 1.2s; }
-.coin-3 { width: 58px; height: 58px; top: 70%; left: 10%; animation-delay: 2.1s; }
-.coin-4 { width: 32px; height: 32px; top: 78%; left: 82%; animation-delay: 0.6s; }
-.coin-5 { width: 22px; height: 22px; top: 46%; left: 92%; animation-delay: 1.8s; }
+.coin-1 { width: 44px; height: 44px; top: 12%; left: 8%;  animation-delay: 0s; }
+.coin-2 { width: 24px; height: 24px; top: 20%; left: 88%; animation-delay: 1.2s; }
+.coin-3 { width: 56px; height: 56px; top: 72%; left: 9%;  animation-delay: 2.1s; }
+.coin-4 { width: 28px; height: 28px; top: 80%; left: 84%; animation-delay: 0.6s; }
+.coin-5 { width: 18px; height: 18px; top: 48%; left: 93%; animation-delay: 1.8s; }
 
 @keyframes coinFloat {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-16px) rotate(8deg); }
+  50%      { transform: translateY(-16px) rotate(8deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coin, .auth-bg-grid, body::before, body::after {
-    animation: none;
-  }
+  .coin { animation: none; }
 }
 
 .auth-card {
   position: relative;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: var(--radius-lg);
-  padding: 36px 32px;
+  z-index: 2;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 40px 36px;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 25px 50px rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.1),
+    0 8px 20px rgba(15, 23, 42, 0.06);
   animation: fadeIn 0.4s ease;
 }
 
@@ -1529,56 +1557,109 @@ body::after {
   font-size: 1.5rem;
   font-weight: 800;
   text-align: center;
-  color: var(--text-primary);
+  color: #1e1b4b;
+  letter-spacing: -0.02em;
 }
 
 .auth-subtitle {
   text-align: center;
-  color: var(--text-secondary);
-  font-size: 0.87rem;
-  margin: 6px 0 24px;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin: 8px 0 26px;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
+}
+
+.auth-form .form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
 }
 
 .auth-form .form-group input {
-  padding: 11px 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: #0f172a;
+  transition: all 0.2s ease;
+}
+
+.auth-form .form-group input:focus {
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.15);
+  outline: none;
+}
+
+.auth-form .form-group input::placeholder {
+  color: #94a3b8;
 }
 
 .auth-submit {
   width: 100%;
-  padding: 13px;
-  font-size: 0.9rem;
-  margin-top: 4px;
+  padding: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #6366f1, #818cf8);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-submit:hover {
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.45);
+  transform: translateY(-1px);
+}
+
+.auth-submit:active {
+  transform: translateY(0);
 }
 
 .auth-submit:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none;
 }
 
 .auth-toggle {
   text-align: center;
-  margin-top: 20px;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
+  margin-top: 22px;
+  font-size: 0.875rem;
+  color: #64748b;
 }
 
 .auth-toggle button {
   background: none;
   border: none;
-  color: var(--accent-purple);
+  color: #6366f1;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   padding: 0;
+  cursor: pointer;
 }
 
 .auth-toggle button:hover {
   text-decoration: underline;
+}
+
+@media (max-width: 420px) {
+  .auth-card {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+  .auth-title {
+    font-size: 1.35rem;
+  }
 }
 
 /* ---------- Email domain autocomplete ---------- */

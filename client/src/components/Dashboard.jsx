@@ -62,6 +62,7 @@ export default function Dashboard({ transactions, accounts = [] }) {
           formatter={formatCurrency}
           icon="🏦"
           variant={balance >= 0 ? "positive" : "negative"}
+          featured
         />
         <StatCard
           label="Total Income"
@@ -89,7 +90,12 @@ export default function Dashboard({ transactions, accounts = [] }) {
       <div className="dashboard-grid">
         {/* Monthly Overview with ring */}
         <div className="overview-card">
-          <h3>Monthly Overview</h3>
+          <div className="overview-card-header">
+            <h3>Monthly Overview</h3>
+            <span className={`trend-chip ${spendPercent >= 80 ? "trend-chip--warning" : "trend-chip--good"}`}>
+              {spendPercent >= 80 ? "⚠ High spend" : "✓ On track"}
+            </span>
+          </div>
           <div className="overview-body">
             <div className="progress-ring-wrapper">
               <svg width="130" height="130" viewBox="0 0 130 130">
