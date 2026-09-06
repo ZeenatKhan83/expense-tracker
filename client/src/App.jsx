@@ -13,6 +13,7 @@ import GoalsView from "./components/GoalsView";
 import ConfirmDialog from "./components/ConfirmDialog";
 import Toast from "./components/Toast";
 import AuthScreen from "./components/AuthScreen";
+import LandingPage from "./components/LandingPage";
 import useTransactions from "./hooks/useTransactions";
 import useAccounts from "./hooks/useAccounts";
 import useBudgets from "./hooks/useBudgets";
@@ -80,6 +81,8 @@ function App() {
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
   const [toast, setToast] = useState(null);
+  const [showAuth, setShowAuth] = useState(false);
+  const [authMode, setAuthMode] = useState("login");
 
   const showToast = (message, type = "success") => setToast({ message, type });
 
@@ -97,8 +100,22 @@ function App() {
       .catch(() => {});
   }, [user]);
 
-  if (!user) {
-    return <AuthScreen />;
+    if (!user) {
+    if (!showAuth) {
+      return (
+        <LandingPage
+          onGetStarted={() => {
+            setAuthMode("register");
+            setShowAuth(true);
+          }}
+          onLogin={() => {
+            setAuthMode("login");
+            setShowAuth(true);
+          }}
+        />
+      );
+    }
+    return <AuthScreen initialMode={authMode} onBack={() => setShowAuth(false)} />;
   }
 
   const handleFormSubmit = async (formData) => {

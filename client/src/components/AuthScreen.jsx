@@ -3,8 +3,8 @@ import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import EmailInput from "./EmailInput";
 
-export default function AuthScreen() {
-  const [mode, setMode] = useState("login");
+export default function AuthScreen({ initialMode = "login", onBack }) {
+  const [mode, setMode] = useState(initialMode);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -51,7 +51,12 @@ export default function AuthScreen() {
       <span className="coin coin-4" aria-hidden="true"></span>
       <span className="coin coin-5" aria-hidden="true"></span>
 
-      <div className="auth-card">
+            <div className="auth-card">
+        {onBack && (
+          <button type="button" className="auth-back-link" onClick={onBack}>
+            ← Back to home
+          </button>
+        )}
         <h1 className="auth-title">💰 Expense Tracker</h1>
         <p className="auth-subtitle">
           {mode === "login"
